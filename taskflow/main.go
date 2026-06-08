@@ -12,7 +12,7 @@ type Task struct {
 	UserID string `json:"userId"`
 }
 
-func saveTasks(tasks []Task) error { // преобразует GO в JS и кладет в файл tasks.json
+func saveTasks(tasks []Task) error { // преобразует GO в JSON и кладет в файл tasks.json
 
 	jsonData, err := json.Marshal(tasks)
 	if err != nil {
@@ -21,7 +21,7 @@ func saveTasks(tasks []Task) error { // преобразует GO в JS и кл�
 	return os.WriteFile("tasks.json", jsonData, 0644)
 }
 
-func loadTasks() ([]Task, error) { // проверка фвйла на ошибку и преобразует обратно JS в GO
+func loadTasks() ([]Task, error) { // проверка фвйла на ошибку и преобразует обратно JSON в структуру
 
 	jsonData, err := os.ReadFile("tasks.json")
 	if err != nil {
@@ -70,7 +70,7 @@ func completeTask(task *Task) { // задача выполнена
 
 }
 
-func deleteTask(tasks []Task, number int) ([]Task, error) { // удоляет задачу и проверяет по Id если нет задачт то выводит ошибку
+func deleteTask(tasks []Task, number int) ([]Task, error) { // удоляет задачу и проверяет по номеру если нет задачт то выводит ошибку
 	if number < 1 || number > len(tasks) {
 		return tasks, fmt.Errorf("задача не найдена")
 	}
